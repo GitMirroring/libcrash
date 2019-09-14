@@ -1,0 +1,25 @@
+Release info for libcrash:
+======================================================================
+
+0.1a1 (2019-07-21):
+
+  * Features:
+
+    * crash_abort(): Crash with backtrace and optional coredump.
+
+    * crash_init_signals(): Initialize crash reporting (trap signals
+      with crash_abort() as the signal handler).
+
+    * crash_init(): Call crash_init_signals() with the default
+      signals.
+
+
+
+======================================================================
+
+Copyright (C) 2019  Asher Gordon <AsDaGo@posteo.net>
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without any warranty.

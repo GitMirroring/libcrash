@@ -1,0 +1,30 @@
+# Ignore dotfiles
+.*
+# But not .gitignore
+!/.gitignore
+
+# Backup files and autosave files for emacs
+*~
+*#
+
+# Autotools and configure stuff
+Makefile
+Makefile.in
+/aclocal.m4
+/autom4te.cache/
+/build-aux/
+/config.cache
+/config.h
+/config.h.in
+/config.log
+/config.status
+/configure
+/stamp-h1
+
+# Libtool stuff
+/libtool
+/m4/
+/src/*.l[oa]
+
+# Compiled stuff
+/src/*.o
