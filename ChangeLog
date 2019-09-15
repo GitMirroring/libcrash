@@ -1,5 +1,8 @@
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
+	* src/Makefile.am: Only export symbols that match the regular
+	expression '^crash_'.
+
 	* m4/gnulib-cache.m4: Use libtool.
 	* src/Makefile.am: Use libcrash_la_LIBADD to link against
 	lib/libgnu.la.

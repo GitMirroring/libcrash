@@ -20,7 +20,8 @@
 
 lib_LTLIBRARIES = libcrash.la
 libcrash_la_SOURCES = crash.c crash.h
-libcrash_la_LDFLAGS = -version-info @VERSION_INFO@
+libcrash_la_LDFLAGS = -version-info @VERSION_INFO@ \
+		      -export-symbols-regex '^crash_'
 include_HEADERS = crash.h
 
 # Gnulib stuff
