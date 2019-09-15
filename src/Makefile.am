@@ -25,4 +25,4 @@ include_HEADERS = crash.h
 
 # Gnulib stuff
 AM_CPPFLAGS += -I$(top_builddir)/lib -I$(top_srcdir)/lib
-LDADD = lib/libgnu.a
+libcrash_la_LIBADD = $(top_builddir)/lib/libgnu.la

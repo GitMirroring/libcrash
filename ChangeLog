@@ -1,3 +1,11 @@
+2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
+
+	* m4/gnulib-cache.m4: Use libtool.
+	* src/Makefile.am: Use libcrash_la_LIBADD to link against
+	lib/libgnu.la.
+	* Makefile.am: Build lib before src since we need to link against
+	lib/libgnu.la in src.
+
 2019-09-14  Asher Gordon  <AsDaGo@posteo.net>
 
 	Initial release 0.1a1.
