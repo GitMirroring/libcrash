@@ -1,5 +1,11 @@
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
+	* src/crash.c: Move dump_core() and I/O functions to their own
+	files.
+	* src/core.c, src/core.h: These are for the dump_core() function.
+	* src/io.c, src/io.h: These are for signal safe I/O.
+	* src/Makefile.am: Reflect the source file changes above.
+
 	* src/crash.h: Don't include <config.h> here, since this header
 	gets installed.
 
