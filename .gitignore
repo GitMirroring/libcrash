@@ -27,4 +27,4 @@ Makefile.in
 /src/*.l[oa]
 
 # Compiled stuff
-/src/*.o
+*.[oa]
