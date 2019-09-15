@@ -1,5 +1,8 @@
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
+	* src/crash.h: Don't include <config.h> here, since this header
+	gets installed.
+
 	* src/Makefile.am: Only export symbols that match the regular
 	expression '^crash_'.
 

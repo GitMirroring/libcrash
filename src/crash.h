@@ -24,10 +24,6 @@
 #ifndef _CRASH_H
 #define _CRASH_H
 
-#ifdef HAVE_CONFIG_H
-# include <config.h>
-#endif
-
 int crash_init(const char *, const char *, const char *);
 int crash_init_signals(const char *, const char *, const char *,
 		       const int *, size_t);
