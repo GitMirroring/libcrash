@@ -20,4 +20,5 @@
 
 lib_LTLIBRARIES = libcrash.la
 libcrash_la_SOURCES = crash.c sig2str.c sig2str.h
+libcrash_la_LDFLAGS = -version-info @VERSION_INFO@
 include_HEADERS = crash.h

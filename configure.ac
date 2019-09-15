@@ -34,6 +34,11 @@ AC_SUBST([AM_CFLAGS])
 AC_SUBST([AM_LDFLAGS])
 AC_SUBST([AM_CPPFLAGS])
 
+# The library version information. Note that this is NOT the same as
+# the package version. See (libtool) Versioning for more info.
+VERSION_INFO=0:0:0
+AC_SUBST([VERSION_INFO])
+
 # Set default CFLAGS
 : ${CFLAGS=""}
 
