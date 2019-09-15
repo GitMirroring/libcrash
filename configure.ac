@@ -50,9 +50,6 @@ AC_PROG_CC_STDC
 # working.
 gl_EARLY
 
-# Initialize Gnulib
-gl_INIT
-
 # Make sure we have at least C99
 AS_IF([test "x$ac_cv_prog_cc_c99" = xno],
  [AC_MSG_ERROR([your compiler ($CC) does not support C99])])
@@ -129,6 +126,9 @@ AC_ARG_ENABLE([Werror],
 	      [AS_IF([test "x$enableval" != xyes -a "x$enableval" != xno],
 	       [AC_MSG_ERROR(
 		[unsupported argument for --enable-Werror: \`$enableval'])])])
+
+# Initialize Gnulib
+gl_INIT
 
 # Checks for libraries.
 
