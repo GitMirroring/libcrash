@@ -25,7 +25,7 @@ AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])
 AC_CONFIG_SRCDIR([src/crash.c])
 AC_CONFIG_HEADERS([config.h])
-AC_CONFIG_FILES([Makefile src/Makefile])
+AC_CONFIG_FILES([Makefile src/Makefile lib/Makefile])
 AM_INIT_AUTOMAKE([-Wall -Werror])
 
 # Don't override user variables (CFLAGS, CPPFLAGS, etc.); instead, use
@@ -45,6 +45,13 @@ AC_SUBST([VERSION_INFO])
 # Checks for programs.
 AC_PROG_CC
 AC_PROG_CC_STDC
+
+# This must be invoked right after we ensure that the C compiler is
+# working.
+gl_EARLY
+
+# Initialize Gnulib
+gl_INIT
 
 # Make sure we have at least C99
 AS_IF([test "x$ac_cv_prog_cc_c99" = xno],

@@ -20,4 +20,6 @@
 
 ACLOCAL_AMFLAGS = -I m4
 
-SUBDIRS = src
+SUBDIRS = src lib
+
+EXTRA_DIST = m4/gnulib-cache.m4

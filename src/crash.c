@@ -181,16 +181,16 @@ int crash_init_signals(const char *progname, const char *package_string_local,
   for (size_t i = 0; i < signals_entries; i++) {
     if (signals[i] != SIGABRT && sigaddset(&(action.sa_mask), signals[i])) {
       int errno_save = errno;
-      char *signame = sig2str(signals[i]);
+      char signame[SIG2STR_MAX];
 
-      if (signame) {
-	fprintf(stderr, "%s: cannot add SIG%s (%d) to the signal mask: %s\n",
-		progname, signame, signals[i], strerror(errno_save));
-      }
-      else {
+      if (sig2str(signals[i], signame)) {
 	fprintf(stderr,
 		"%s: cannot add unknown signal (%d) to the signal mask: %s\n",
 		progname, signals[i], strerror(errno_save));
+      }
+      else {
+	fprintf(stderr, "%s: cannot add SIG%s (%d) to the signal mask: %s\n",
+		progname, signame, signals[i], strerror(errno_save));
       }
 
       return 1;
@@ -201,15 +201,15 @@ int crash_init_signals(const char *progname, const char *package_string_local,
   for (size_t i = 0; i < signals_entries; i++) {
     if (sigaction(signals[i], &action, NULL)) {
       int errno_save = errno;
-      char *signame = sig2str(signals[i]);
+      char signame[SIG2STR_MAX];
 
-      if (signame) {
-	fprintf(stderr, "%s: cannot trap SIG%s (%d): %s\n",
-		progname, signame, signals[i], strerror(errno_save));
-      }
-      else {
+      if (sig2str(signals[i], signame)) {
 	fprintf(stderr, "%s: cannot trap unknown signal (%d): %s\n",
 		progname, signals[i], strerror(errno_save));
+      }
+      else {
+	fprintf(stderr, "%s: cannot trap SIG%s (%d): %s\n",
+		progname, signame, signals[i], strerror(errno_save));
       }
 
       return 1;
@@ -221,7 +221,7 @@ int crash_init_signals(const char *progname, const char *package_string_local,
 
 /* Print a crash report and exit(). */
 void __attribute__((__noreturn__)) crash_abort(int signum) {
-  char *signame;
+  char signame[SIG2STR_MAX];
   struct sigaction action;
   char errstr[1024];
 #ifdef HAVE_BACKTRACE
@@ -242,18 +242,18 @@ void __attribute__((__noreturn__)) crash_abort(int signum) {
     _exit(-signum);
 
   dputs("Terminated by ", STDERR_FILENO);
-  if ((signame = sig2str(signum))) {
+  if (sig2str(signum, signame)) {
+    dputs("unknown signal (", STDERR_FILENO);
+    dputl(signum, STDERR_FILENO);
+    dputs(")", STDERR_FILENO);
+  }
+  else {
     dputs("SIG", STDERR_FILENO);
     dputs(signame, STDERR_FILENO);
     dputs(" (", STDERR_FILENO);
     dputl(signum, STDERR_FILENO);
     dputs(") ", STDERR_FILENO);
     dputs(sys_siglist[signum], STDERR_FILENO);
-  }
-  else {
-    dputs("unknown signal (", STDERR_FILENO);
-    dputl(signum, STDERR_FILENO);
-    dputs(")", STDERR_FILENO);
   }
   dputs("\n\n", STDERR_FILENO);
 
