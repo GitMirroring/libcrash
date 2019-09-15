@@ -1,7 +1,7 @@
 # Ignore dotfiles
 .*
 # But not .gitignore
-!/.gitignore
+!.gitignore
 
 # Backup files and autosave files for emacs
 *~
