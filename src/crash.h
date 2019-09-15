@@ -24,6 +24,8 @@
 #ifndef _CRASH_H
 #define _CRASH_H
 
+#include <stddef.h>
+
 int crash_init(const char *, const char *, const char *);
 int crash_init_signals(const char *, const char *, const char *,
 		       const int *, size_t);
