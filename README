@@ -56,6 +56,26 @@ to register the library with the system.
 See the file INSTALL for more information.
 
 
+Valgrind
+========
+
+When crash_init() or crash_init_signals() is called, they allocate
+memory for the lifetime of the program. So Valgrind will report that
+there is some memory which is still reachable, but has not been
+free()'d.
+
+Since this is not actually an error, libcrash comes with a suppression
+file to suppress that message. It is automatically installed in
+LIBDIR/valgrind. If you'd like to use a different directory, configure
+with
+
+  $ ./configure --with-valgrind=<YOUR VALGRIND DIR HERE>
+
+Or, if you wouldn't like to install the suppression file at all,
+
+  $ ./configure --without-valgrind
+
+
 (Not So) Frequently Asked Questions <---\
 ===================================	|
 					|

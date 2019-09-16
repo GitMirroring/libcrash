@@ -1,0 +1,22 @@
+Valgrind [1] is a tool used to find memory leaks and other types of
+memory errors. Libcrash initializes some permanent memory that is
+never free()'d, and Valgrind will report that memory (as "still
+reachable" but reported nonetheless).
+
+This file contains suppressions to stop Valgrind from reporting errors
+which are really OK.
+
+
+----------------------------------------------------------------------
+[1] http://valgrind.org/
+
+
+
+======================================================================
+
+Copyright (C) 2019  Asher Gordon <AsDaGo@posteo.net>
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without any warranty.

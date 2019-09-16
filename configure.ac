@@ -25,7 +25,7 @@ AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])
 AC_CONFIG_SRCDIR([src/crash.c])
 AC_CONFIG_HEADERS([config.h])
-AC_CONFIG_FILES([Makefile src/Makefile lib/Makefile])
+AC_CONFIG_FILES([Makefile src/Makefile lib/Makefile valgrind/Makefile])
 AM_INIT_AUTOMAKE([-Wall -Werror])
 
 # Don't override user variables (CFLAGS, CPPFLAGS, etc.); instead, use
@@ -126,6 +126,21 @@ AC_ARG_ENABLE([Werror],
 	      [AS_IF([test "x$enableval" != xyes -a "x$enableval" != xno],
 	       [AC_MSG_ERROR(
 		[unsupported argument for --enable-Werror: \`$enableval'])])])
+
+# Where to install Valgrind suppression files
+valgrinddatadir='${libdir}/valgrind'
+AC_ARG_WITH([valgrind],
+	    [AS_HELP_STRING([--with-valgrind@<:@=DIR@:>@],
+	    [install Valgrind suppressions to DIR @<:@LIBDIR/valgrind@:>@])],
+
+	    [AS_IF([test "x$withval" != xyes -a "x$withval" != xno],
+	     [valgrinddatadir="$withval"
+	      with_valgrind=yes])],
+
+	    [with_valgrind=yes])
+
+AC_SUBST([valgrinddatadir])
+AM_CONDITIONAL([WITH_VALGRIND], [test "x$with_valgrind" = xyes])
 
 # Initialize Gnulib
 gl_INIT

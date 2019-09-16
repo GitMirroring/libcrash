@@ -22,4 +22,10 @@ ACLOCAL_AMFLAGS = -I m4
 
 SUBDIRS = lib src
 
+if WITH_VALGRIND
+# If this is indented, Automake will put it at the end of Makefile for
+# some reason. Don't indent it.
+SUBDIRS += valgrind
+endif
+
 EXTRA_DIST = m4/gnulib-cache.m4

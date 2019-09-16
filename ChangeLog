@@ -1,5 +1,15 @@
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
+	* valgrind/libcrash.supp: A Valgrind suppression file for our
+	permanently allocated memory.
+	* valgrind/Makefile.am: Install libcrash.supp to
+	`valgrinddatadir'.
+	* Makefile.am: Make the valgrind subdirectory if the Automake
+	conditional WITH_VALGRIND is true.
+	* configure.ac: Set the Automake macro WITH_VALGRIND depending on
+	whether --with-valgrind was given, and set (also AC_SUBST())
+	`valgrinddatadir' depending on the argument to --with-valgrind.
+
 	* src/crash.c: Move dump_core() and I/O functions to their own
 	files.
 	* src/core.c, src/core.h: These are for the dump_core() function.
