@@ -16,8 +16,8 @@ crashes.
 How do I use it?
 ================
 
-The API is very simple. There are only three functions: crash_init(),
-crash_init_signals(), and crash_abort().
+The API is very simple. There are only two functions: crash_init() and
+crash_init_signals().
 
 The thing your program should do is call crash_init(). Pass it
 argv[0], the full name of your program (including version number if
@@ -28,15 +28,11 @@ If you'd like to use a different set of signals than the default, use
 crash_init_signals() and pass it an array of signals and the size of
 that array.
 
-crash_abort() will initiate the crash report (it does not
-return). However, you should not call crash_abort() directly. Instead,
-you should call crash_init() once, and then whenever you'd like to
-crash, use assert(0) or abort().
-
-Usually, however, you will not need to crash manually like
-that. Instead, just assert(<failed assertion here>), or deference
-NULL, or whatever it is you inferior programmers like to do, and
-crash_abort() will be called automatically.
+Whenever you'd like to crash, use assert(0) or abort(). Usually,
+however, you will not need to crash manually like that. Instead, just
+assert(<failed assertion here>), or deference NULL, or whatever it is
+you inferior programmers like to do, and crash_abort() will be called
+automatically.
 
 
 Installing

@@ -1,5 +1,9 @@
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
+	* src/crash.c, src/crash.h: Make crash_abort() static so that we
+	can safely update the signal handler later (to be an
+	`sa_sigaction' rather than an `sa_handler' for example).
+
 	* valgrind/libcrash.supp: A Valgrind suppression file for our
 	permanently allocated memory.
 	* valgrind/Makefile.am: Install libcrash.supp to

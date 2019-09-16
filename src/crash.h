@@ -29,6 +29,5 @@
 int crash_init(const char *, const char *, const char *);
 int crash_init_signals(const char *, const char *, const char *,
 		       const int *, size_t);
-void __attribute__((__noreturn__)) crash_abort(int);
 
 #endif /* !_CRASH_H */

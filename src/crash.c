@@ -111,6 +111,9 @@ static const int crash_signals[] =
 
 #define CRASH_SIGNALS_ENTRIES (sizeof(crash_signals) / sizeof(*crash_signals))
 
+/* The signal handler. */
+static void __attribute__((__noreturn__)) crash_abort(int);
+
 /* Call crash_init_signals() with the default signals. */
 int crash_init(const char *progname, const char *package_string_local,
 	       const char *package_bugreport_local) {
@@ -208,8 +211,9 @@ int crash_init_signals(const char *progname, const char *package_string_local,
   return 0;
 }
 
-/* Print a crash report and exit(). */
-void __attribute__((__noreturn__)) crash_abort(int signum) {
+/* Print a crash report and exit(). This is a signal handler and it is
+   not exported. */
+static void __attribute__((__noreturn__)) crash_abort(int signum) {
   char signame[SIG2STR_MAX];
   struct sigaction action;
   char errstr[1024];
