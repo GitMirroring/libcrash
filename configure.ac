@@ -151,7 +151,7 @@ gl_INIT
 AX_EXECINFO
 
 # Checks for header files.
-AC_CHECK_HEADERS([stdlib.h string.h sys/time.h unistd.h],
+AC_CHECK_HEADERS([limits.h stddef.h stdlib.h string.h sys/time.h unistd.h],
 		 [], [AC_MSG_ERROR([required header not found])])
 
 # Checks for typedefs, structures, and compiler characteristics.
@@ -172,7 +172,7 @@ AC_CHECK_DECL([sys_siglist],
 
 # Checks for library functions.
 AC_FUNC_STRERROR_R
-AC_CHECK_FUNCS([strerror],
+AC_CHECK_FUNCS([strdup strerror strtol],
 	       [], [AC_MSG_ERROR([required library function not found])])
 
 # After we've performed all the checks, it should be safe to add
