@@ -156,19 +156,16 @@ AC_CHECK_HEADERS([limits.h stddef.h stdlib.h string.h sys/time.h unistd.h],
 
 # Checks for typedefs, structures, and compiler characteristics.
 AC_TYPE_SIZE_T
-AC_CHECK_DECL([sys_siglist],
-	      [AC_DEFINE([HAVE_SYS_SIGLIST], [1],
-			 [Define if we have `sys_siglist'])],
-	      [],
-	      [#include <signal.h>
-	       /* NetBSD declares sys_siglist in unistd.h.  */
-	       #ifdef HAVE_UNISTD_H
-	       # include <unistd.h>
-	       #endif
-	      dnl Put this on a separate line since Emacs thinks that
-	      dnl the '#' lines are comments and will be confused if
-	      dnl it is on a line that starts with '#'.
-	      ])
+AC_CHECK_DECLS([sys_siglist], [], [],
+	       [#include <signal.h>
+		/* NetBSD declares sys_siglist in unistd.h.  */
+		#ifdef HAVE_UNISTD_H
+		# include <unistd.h>
+		#endif
+	       dnl Put this on a separate line since Emacs thinks that
+	       dnl the '#' lines are comments and will be confused if
+	       dnl it is on a line that starts with '#'.
+	       ])
 
 # Checks for library functions.
 AC_FUNC_STRERROR_R
