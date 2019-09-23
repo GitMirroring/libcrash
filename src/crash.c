@@ -77,8 +77,22 @@ void backtrace_symbols_fd(void *const *, backtrace_size_t, int);
 
 #include "sig2str.h"
 
+/* Copy `b' to `a' if `b' is not NULL, and return 1 on error. */
+#define COPY_STRING(a, b) do {						\
+    if (b) {								\
+      a = strdup(b);							\
+      if (!a) {								\
+	fprintf(stderr, "%s: cannot allocate space to copy \"%s\": %m\n", \
+		progname, b);						\
+	return 1;							\
+      }									\
+    }									\
+  } while (0)
+
 /* Information to put in the crash report. */
-static char *package_string = NULL, *package_bugreport = NULL;
+static char *package_string = NULL,
+  *package_bugreport = NULL,
+  *extra_info = NULL;
 
 /* Which signals to print a debug message on. Note that if SIGSYS is
    not defined, the list will end with a trailing comma (assuming at
@@ -119,6 +133,9 @@ static void free_memory(void) {
 
   if (package_bugreport)
     free(package_bugreport);
+
+  if (extra_info)
+    free(extra_info);
 }
 #endif /* HAVE_ATEXIT */
 
@@ -127,9 +144,10 @@ static void __attribute__((__noreturn__)) crash_abort(int);
 
 /* Call crash_init_signals() with the default signals. */
 int crash_init(const char *progname, const char *package_string_local,
-	       const char *package_bugreport_local) {
+	       const char *package_bugreport_local,
+	       const char *extra_info_local) {
   return crash_init_signals(progname, package_string_local,
-			    package_bugreport_local,
+			    package_bugreport_local, extra_info_local,
 			    crash_signals, CRASH_SIGNALS_ENTRIES);
 }
 
@@ -140,6 +158,7 @@ int crash_init(const char *progname, const char *package_string_local,
    success, nonzero on error. */
 int crash_init_signals(const char *progname, const char *package_string_local,
 		       const char *package_bugreport_local,
+		       const char *extra_info_local,
 		       const int *signals, size_t signals_entries) {
   struct sigaction action;
 
@@ -150,27 +169,12 @@ int crash_init_signals(const char *progname, const char *package_string_local,
     return 1;
   }
 
-  if (package_string_local) {
-    /* Duplicate `package_string_local'. Note that this will never be
-       free()'d since we will need it for the entire scope of the
-       program. */
-    package_string = strdup(package_string_local);
-    if (!package_string) {
-      fprintf(stderr, "%s: cannot allocate space to copy \"%s\": %m\n",
-	      progname, package_string_local);
-      return 1;
-    }
-  }
-
-  if (package_bugreport_local) {
-    /* Likewise. */
-    package_bugreport = strdup(package_bugreport_local);
-    if (!package_bugreport) {
-      fprintf(stderr, "%s: cannot allocate space to copy \"%s\": %m\n",
-	      progname, package_bugreport_local);
-      return 1;
-    }
-  }
+  /* Duplicate our local strings. Since we will need them for the
+     entire scope of the program, they may never be free()'d if we
+     were configured with --disable-free or we don't have atexit(). */
+  COPY_STRING(package_string, package_string_local);
+  COPY_STRING(package_bugreport, package_bugreport_local);
+  COPY_STRING(extra_info, extra_info_local);
 
 #ifdef HAVE_ATEXIT
   /* Free memory on exit. */
@@ -288,6 +292,11 @@ static void __attribute__((__noreturn__)) crash_abort(int signum) {
   }
 
   dputs("\n", STDERR_FILENO);
+
+  if (extra_info) {
+    dputs(extra_info, STDERR_FILENO);
+    dputs("\n\n", STDERR_FILENO);
+  }
 
 #ifdef HAVE_BACKTRACE
   /* Get the backtrace */

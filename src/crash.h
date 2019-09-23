@@ -26,8 +26,8 @@
 
 #include <stddef.h>
 
-int crash_init(const char *, const char *, const char *);
-int crash_init_signals(const char *, const char *, const char *,
+int crash_init(const char *, const char *, const char *, const char *);
+int crash_init_signals(const char *, const char *, const char *, const char *,
 		       const int *, size_t);
 
 #endif /* !_CRASH_H */
