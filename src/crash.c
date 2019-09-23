@@ -111,6 +111,17 @@ static const int crash_signals[] =
 
 #define CRASH_SIGNALS_ENTRIES (sizeof(crash_signals) / sizeof(*crash_signals))
 
+#ifdef HAVE_ATEXIT
+/* Free allocated memory on exit. */
+static void free_memory(void) {
+  if (package_string)
+    free(package_string);
+
+  if (package_bugreport)
+    free(package_bugreport);
+}
+#endif /* HAVE_ATEXIT */
+
 /* The signal handler. */
 static void __attribute__((__noreturn__)) crash_abort(int);
 
@@ -160,6 +171,15 @@ int crash_init_signals(const char *progname, const char *package_string_local,
       return 1;
     }
   }
+
+#ifdef HAVE_ATEXIT
+  /* Free memory on exit. */
+  if (atexit(free_memory)) {
+    fprintf(stderr, "%s: cannot set exit function to free memory\n",
+	    progname);
+    return 1;
+  }
+#endif
 
   action.sa_handler = crash_abort;
   sigemptyset(&(action.sa_mask));

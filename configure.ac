@@ -103,6 +103,20 @@ AC_ARG_ENABLE([assert],
 AS_IF([test "x$enable_assert" = xno],
   [AC_DEFINE([NDEBUG], [1], [Define if assertions are disabled])])
 
+# Free memory at exit
+AC_ARG_ENABLE([free],
+	      [AS_HELP_STRING([--disable-free],
+	      [don't add atexit() rule to free memory on exit; default
+	       is to do this (if atexit() is available) to avoid
+	       warnings in memory debuggers in otherwise clean
+	       programs; see also --with-valgrind])],
+
+	      [AS_IF([test "x$enableval" != xyes && test "x$enableval" != xno],
+	       [AC_MSG_ERROR(
+		[unsupported argument for --enable-assert: \`$enableval'])])],
+
+	      [enable_free=maybe])
+
 # Enable warnings
 AC_ARG_ENABLE([Wall],
 	      [AS_HELP_STRING([--disable-Wall],
@@ -131,16 +145,16 @@ AC_ARG_ENABLE([Werror],
 valgrinddatadir='${libdir}/valgrind'
 AC_ARG_WITH([valgrind],
 	    [AS_HELP_STRING([--with-valgrind@<:@=DIR@:>@],
-	    [install Valgrind suppressions to DIR @<:@LIBDIR/valgrind@:>@])],
+	    [install Valgrind suppressions to DIR @<:@LIBDIR/valgrind if
+	     --disable-free@:>@])],
 
 	    [AS_IF([test "x$withval" != xyes -a "x$withval" != xno],
 	     [valgrinddatadir="$withval"
 	      with_valgrind=yes])],
 
-	    [with_valgrind=yes])
+	    [with_valgrind=maybe])
 
 AC_SUBST([valgrinddatadir])
-AM_CONDITIONAL([WITH_VALGRIND], [test "x$with_valgrind" = xyes])
 
 # Initialize Gnulib
 gl_INIT
@@ -171,6 +185,22 @@ AC_CHECK_DECLS([sys_siglist], [], [],
 AC_FUNC_STRERROR_R
 AC_CHECK_FUNCS([strdup strerror strtol],
 	       [], [AC_MSG_ERROR([required library function not found])])
+
+# We need atexit() to free() memory on exit.
+AS_IF([test "x$enable_free" != xno],
+ [AC_CHECK_FUNCS([atexit],
+  [enable_free=yes],
+  [AS_IF([test "x$enable_free" = xyes],
+   [AC_MSG_ERROR([could not find atexit()])],
+   [enable_free=no])])])
+
+AS_IF([test "x$with_valgrind" = xmaybe],
+ [# Choose a default based on --enable-free
+  AS_IF([test "x$enable_free" = xyes],
+   [with_valgrind=no],
+   [with_valgrind=yes])])
+
+AM_CONDITIONAL([WITH_VALGRIND], [test "x$with_valgrind" = xyes])
 
 # After we've performed all the checks, it should be safe to add
 # -Werror to AM_CFLAGS if that was requested

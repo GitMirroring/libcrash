@@ -1,3 +1,12 @@
+2019-09-22  Asher Gordon  <AsDaGo@posteo.net>
+
+	* configure.ac: Add option --enable-free to free memory at exit
+	(the default if atexit() is found). If --disable-free is not given
+	and we have atexit(), don't install Valgrind suppressions unless
+	specified explicitly.
+	* src/crash.c: If we have atexit() and --disable-free was not
+	passed to configure, free memory on exit.
+
 2019-09-15  Asher Gordon  <AsDaGo@posteo.net>
 
 	* src/crash.c, src/crash.h: Make crash_abort() static so that we
