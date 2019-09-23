@@ -245,8 +245,12 @@ static void __attribute__((__noreturn__)) crash_abort(int signum) {
     dputs(signame, STDERR_FILENO);
     dputs(" (", STDERR_FILENO);
     dputl(signum, STDERR_FILENO);
+#ifdef HAVE_DECL_SYS_SIGLIST
     dputs(") ", STDERR_FILENO);
     dputs(sys_siglist[signum], STDERR_FILENO);
+#else
+    dputs(")", STDERR_FILENO);
+#endif
   }
   dputs("\n\n", STDERR_FILENO);
 
