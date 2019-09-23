@@ -37,13 +37,13 @@
 #include "io.h"
 
 #ifdef HAVE_STRERROR_R
-# ifndef HAVE_DECL_STRERROR_R
+# if HAVE_DECL_STRERROR_R
 #  ifdef STRERROR_R_CHAR_P
 char *strerror_r(int, char *, size_t);
 #  else /* !STRERROR_R_CHAR_P */
 int strerror_r(int, char *, size_t);
 #  endif /* !STRERROR_R_CHAR_P */
-# endif /* !HAVE_DECL_STRERROR_R */
+# endif /* HAVE_DECL_STRERROR_R */
 #else /* !HAVE_STRERROR_R */
 /* Fall back to the unsafe strerror(). */
 # define strerror_r(errnum, buf, buflen)	\
