@@ -19,7 +19,7 @@
 #######################################################################
 
 lib_LTLIBRARIES = libcrash.la
-libcrash_la_SOURCES = crash.c crash.h core.c core.h io.c io.h
+libcrash_la_SOURCES = crash.c crash.h core.c core.h io.c io.h strerror_r.h
 libcrash_la_LDFLAGS = -version-info @VERSION_INFO@ \
 		      -export-symbols-regex '^crash_'
 include_HEADERS = crash.h

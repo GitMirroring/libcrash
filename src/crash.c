@@ -35,27 +35,7 @@
 #include "crash.h"
 #include "core.h"
 #include "io.h"
-
-#ifdef HAVE_STRERROR_R
-# if HAVE_DECL_STRERROR_R
-#  ifdef STRERROR_R_CHAR_P
-char *strerror_r(int, char *, size_t);
-#  else /* !STRERROR_R_CHAR_P */
-int strerror_r(int, char *, size_t);
-#  endif /* !STRERROR_R_CHAR_P */
-# endif /* HAVE_DECL_STRERROR_R */
-#else /* !HAVE_STRERROR_R */
-/* Fall back to the unsafe strerror(). */
-# define strerror_r(errnum, buf, buflen)	\
-  strncpy(buf, strerror(errnum), buflen)
-
-/* We now have a working strerror_r(). */
-# define HAVE_STRERROR_R 1
-
-/* The above definition returns a pointer to `buf' which is the same
-   behavior as the GNU version. */
-# define STRERROR_R_CHAR_P 1
-#endif /* !HAVE_STRERROR_R */
+#include "strerror_r.h"
 
 #ifdef HAVE_BACKTRACE
 # ifndef backtrace_size_t

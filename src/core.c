@@ -34,6 +34,7 @@
 
 #include "core.h"
 #include "io.h"
+#include "strerror_r.h"
 
 /* Read until newline or EOF */
 #define flush_stdin()				\
