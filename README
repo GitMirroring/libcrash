@@ -16,8 +16,8 @@ crashes.
 How do I use it?
 ================
 
-The API is very simple. There are only two functions: crash_init() and
-crash_init_signals().
+The API is very simple. There are only three functions: crash_init(),
+crash_init_signals(), and crash_hook().
 
 The thing your program should do is call crash_init(). Pass it
 argv[0], the full name of your program (including version number if
@@ -33,6 +33,24 @@ however, you will not need to crash manually like that. Instead, just
 assert(<failed assertion here>), or deference NULL, or whatever it is
 you inferior programmers like to do, and crash_abort() will be called
 automatically.
+
+If you need to do stuff on a crash, use crash_hook(). First define a
+hook function like this:
+
+  void do_stuff(int signum) {
+    /* Do stuff here. `signum' is the signal we we're terminated
+       with. */
+  }
+
+Then call crash_hook(do_stuff). The last hook crash_hook() was called
+with will be the only one run. To reset to nothing, call
+crash_hook(NULL).
+
+This can be used, for example, to reset the screen in an ncurses
+program, or to kill/suspend all other threads in a multi-threaded
+process.
+
+crash_hook() can be called any time, before or after crash_init().
 
 
 Installing

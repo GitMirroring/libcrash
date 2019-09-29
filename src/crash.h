@@ -26,8 +26,11 @@
 
 #include <stddef.h>
 
+typedef void (*crash_hook_t)(int);
+
 int crash_init(const char *, const char *, const char *, const char *);
 int crash_init_signals(const char *, const char *, const char *, const char *,
 		       const int *, size_t);
+void crash_hook(crash_hook_t);
 
 #endif /* !_CRASH_H */

@@ -119,6 +119,9 @@ static void free_memory(void) {
 }
 #endif /* HAVE_ATEXIT */
 
+/* Hook to run right before we crash. */
+static crash_hook_t run_at_crash = NULL;
+
 /* The signal handler. */
 static void __attribute__((__noreturn__)) crash_abort(int);
 
@@ -215,6 +218,11 @@ int crash_init_signals(const char *progname, const char *package_string_local,
   return 0;
 }
 
+/* Run a function on crash. */
+void crash_hook(crash_hook_t hook) {
+  run_at_crash = hook;
+}
+
 /* Print a crash report and exit(). This is a signal handler and it is
    not exported. */
 static void __attribute__((__noreturn__)) crash_abort(int signum) {
@@ -237,6 +245,10 @@ static void __attribute__((__noreturn__)) crash_abort(int signum) {
 
   if (sigaction(SIGABRT, &action, NULL))
     _exit(-signum);
+
+  /* Run the user hook if any. */
+  if (run_at_crash)
+    run_at_crash(signum);
 
   dputs("Terminated by ", STDERR_FILENO);
   if (sig2str(signum, signame)) {

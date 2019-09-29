@@ -1,3 +1,14 @@
+2019-09-29  Asher Gordon  <AsDaGo@posteo.net>
+
+	* src/crash.h: Define a type `crash_hook_t' for a hook to run when
+	we crash. Also define crash_hook().
+	* src/crash.c (run_at_crash): A hook to run when we crash (nothing
+	will be run if `run_at_crash' is NULL).
+	* src/crash.c (crash_hook): Register a hook. I.e. set
+	`run_at_crash' to its argument.
+	* src/crash.c (crash_abort): Call `run_at_crash' if it's not NULL.
+	* README: Document crash_hook().
+
 2019-09-23  Asher Gordon  <AsDaGo@posteo.net>
 
 	* src/crash.c, src/crash.h (crash_init, crash_init_signals):
